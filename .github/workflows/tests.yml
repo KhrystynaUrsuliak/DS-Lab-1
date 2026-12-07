@@ -1,0 +1,21 @@
+name: Lab 1 tests
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r requirements.txt
+      - run: python -m pytest tests/ -v
+      - run: |
+          python src/task3_complex_weather_analysis.py
+          python src/task4_weather_summary_export.py
+          python src/task5_parse_weather_xml.py
+          python src/task6_extract_weather_data.py
